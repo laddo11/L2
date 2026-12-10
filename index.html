@@ -134,13 +134,26 @@
 
   /* ---------- final ---------- */
   .sorry-word{display:flex;gap:4px;font-family:'Poppins',sans-serif;font-weight:800;
-    font-size:clamp(56px,17vw,120px);letter-spacing:2px}
+    font-size:clamp(48px,14vw,100px);letter-spacing:2px}
   .sorry-word span{display:inline-block;
     background:linear-gradient(180deg,#fff,var(--pink2) 50%,var(--pink));
     -webkit-background-clip:text;background-clip:text;color:transparent;
     filter:drop-shadow(0 0 18px rgba(255,77,141,.8));
     animation:wave 1.6s ease-in-out infinite;animation-delay:calc(var(--i) * .12s)}
   @keyframes wave{0%,100%{transform:translateY(0) rotate(0)}30%{transform:translateY(-22px) rotate(-6deg)}60%{transform:translateY(4px)}}
+  /* ----- কানে ধরে উঠবোস ----- */
+  #final{overflow-y:auto}
+  .squat-wrap{display:flex;flex-direction:column;align-items:center;margin:4px 0 2px}
+  .squat{width:clamp(130px,36vw,170px);height:auto;filter:drop-shadow(0 0 22px rgba(255,77,141,.35))}
+  .bubble{position:relative;background:#fff;color:#c2185b;font-weight:700;font-size:15px;
+    padding:6px 14px;border-radius:16px;margin-bottom:6px;animation:bob 1.2s ease-in-out infinite}
+  .bubble::after{content:"";position:absolute;left:50%;bottom:-8px;transform:translateX(-50%);
+    border:8px solid transparent;border-top-color:#fff;border-bottom:0}
+  .counter{font-size:16px;opacity:.95;margin-top:2px}
+  .counter b{display:inline-block;color:var(--pink2);font-size:22px;font-family:'Poppins',sans-serif;min-width:26px;text-align:center}
+  .counter b.pop{animation:popnum .35s ease}
+  @keyframes popnum{0%{transform:scale(1)}50%{transform:scale(1.6)}100%{transform:scale(1)}}
+
   .big-heart{font-size:clamp(70px,20vw,110px);animation:heartbeat 1.2s infinite;margin:6px 0 4px;
     filter:drop-shadow(0 0 25px rgba(255,0,80,.9))}
   @keyframes heartbeat{0%,100%{transform:scale(1)}14%{transform:scale(1.25)}28%{transform:scale(1)}42%{transform:scale(1.18)}70%{transform:scale(1)}}
@@ -225,8 +238,82 @@
     <div class="sorry-word">
       <span style="--i:0">S</span><span style="--i:1">O</span><span style="--i:2">R</span><span style="--i:3">R</span><span style="--i:4">Y</span>
     </div>
-    <div class="big-heart">❤️</div>
-    <div class="final-name">Laddu</div>
+    <div class="squat-wrap">
+      <div class="bubble">সরি Laddu, কানে ধরছি 🥺</div>
+      <svg id="squatSvg" class="squat" viewBox="0 0 160 220" xmlns="http://www.w3.org/2000/svg">
+        <!-- shadow -->
+        <ellipse cx="80" cy="211" rx="38" ry="6" fill="rgba(0,0,0,.35)">
+          <animate attributeName="rx" dur="1.2s" repeatCount="indefinite" calcMode="spline" keyTimes="0;0.5;1" keySplines=".45 0 .55 1;.45 0 .55 1" values="34;44;34"/>
+        </ellipse>
+
+        <!-- legs (bend at knees) -->
+        <path fill="none" stroke="#3b4a8c" stroke-width="12" stroke-linecap="round" stroke-linejoin="round" d="M70 132 L68 168 L65 203">
+          <animate attributeName="d" dur="1.2s" repeatCount="indefinite" calcMode="spline" keyTimes="0;0.5;1" keySplines=".45 0 .55 1;.45 0 .55 1"
+            values="M70 132 L68 168 L65 203;M70 157 L47 175 L62 203;M70 132 L68 168 L65 203"/>
+        </path>
+        <path fill="none" stroke="#3b4a8c" stroke-width="12" stroke-linecap="round" stroke-linejoin="round" d="M90 132 L92 168 L95 203">
+          <animate attributeName="d" dur="1.2s" repeatCount="indefinite" calcMode="spline" keyTimes="0;0.5;1" keySplines=".45 0 .55 1;.45 0 .55 1"
+            values="M90 132 L92 168 L95 203;M90 157 L113 175 L98 203;M90 132 L92 168 L95 203"/>
+        </path>
+        <!-- shoes -->
+        <ellipse cx="61" cy="206" rx="12" ry="5.5" fill="#1d1d2b"/>
+        <ellipse cx="99" cy="206" rx="12" ry="5.5" fill="#1d1d2b"/>
+
+        <!-- upper body moves up & down -->
+        <g>
+          <animateTransform attributeName="transform" type="translate" dur="1.2s" repeatCount="indefinite" calcMode="spline" keyTimes="0;0.5;1" keySplines=".45 0 .55 1;.45 0 .55 1" values="0 0;0 25;0 0"/>
+
+          <!-- torso -->
+          <rect x="60" y="82" width="40" height="56" rx="14" fill="#ff4d8d"/>
+          <path d="M72 96 q8 6 16 0" stroke="#fff" stroke-width="2" fill="none" opacity=".6"/>
+
+          <!-- arms going up to the ears -->
+          <path d="M64 92 Q38 84 50 62" fill="none" stroke="#ff4d8d" stroke-width="10" stroke-linecap="round"/>
+          <path d="M96 92 Q122 84 110 62" fill="none" stroke="#ff4d8d" stroke-width="10" stroke-linecap="round"/>
+
+          <!-- head -->
+          <circle cx="80" cy="52" r="26" fill="#ffd2a6"/>
+          <!-- ears (turning red) -->
+          <circle cx="54" cy="55" r="7" fill="#ffb38a">
+            <animate attributeName="fill" dur="1.2s" repeatCount="indefinite" values="#ffb38a;#ff6b6b;#ffb38a"/>
+          </circle>
+          <circle cx="106" cy="55" r="7" fill="#ffb38a">
+            <animate attributeName="fill" dur="1.2s" repeatCount="indefinite" values="#ffb38a;#ff6b6b;#ffb38a"/>
+          </circle>
+          <!-- hands holding the ears -->
+          <circle cx="50" cy="60" r="7" fill="#ffc796"/>
+          <circle cx="110" cy="60" r="7" fill="#ffc796"/>
+
+          <!-- hair -->
+          <path d="M53 46 Q55 20 80 22 Q106 20 107 46 Q96 33 80 35 Q64 33 53 46Z" fill="#2b1a12"/>
+
+          <!-- sad brows -->
+          <path d="M66 46 L76 42" stroke="#2b1a12" stroke-width="2.5" stroke-linecap="round"/>
+          <path d="M94 46 L84 42" stroke="#2b1a12" stroke-width="2.5" stroke-linecap="round"/>
+          <!-- eyes -->
+          <circle cx="71" cy="53" r="3" fill="#2b1a12"/>
+          <circle cx="89" cy="53" r="3" fill="#2b1a12"/>
+          <circle cx="72" cy="52" r="1" fill="#fff"/>
+          <circle cx="90" cy="52" r="1" fill="#fff"/>
+          <!-- blush -->
+          <ellipse cx="65" cy="63" rx="5" ry="3" fill="#ff8fb8" opacity=".75"/>
+          <ellipse cx="95" cy="63" rx="5" ry="3" fill="#ff8fb8" opacity=".75"/>
+          <!-- sad mouth -->
+          <path d="M73 71 Q80 65 87 71" stroke="#2b1a12" stroke-width="2.5" fill="none" stroke-linecap="round"/>
+          <!-- tear -->
+          <path d="M70 58 q-3 5 0 7 q3 -2 0 -7Z" fill="#7ec8ff">
+            <animateTransform attributeName="transform" type="translate" dur="1.2s" repeatCount="indefinite" values="0 0;0 12"/>
+            <animate attributeName="opacity" dur="1.2s" repeatCount="indefinite" values="1;0"/>
+          </path>
+          <!-- sweat drop -->
+          <path d="M104 34 q-3 5 0 7 q3 -2 0 -7Z" fill="#bfe6ff" opacity=".9">
+            <animate attributeName="opacity" dur="1.2s" repeatCount="indefinite" values="0;1;0"/>
+          </path>
+        </g>
+      </svg>
+      <div class="counter">উঠবোস: <b id="squatCount">0</b> বার 😣</div>
+    </div>
+    <div class="final-name">Laddu ❤️</div>
     <div class="question">ক্ষমা করে দেবে তো? 🥺👉👈</div>
     <div class="choices">
       <button class="btn" id="yesBtn">হ্যাঁ ❤️</button>
@@ -298,144 +385,4 @@ let W,H; function resize(){W=cv.width=innerWidth;H=cv.height=innerHeight}
 resize(); addEventListener('resize',resize);
 const colors=['#ff4d8d','#ff8fb8','#ffd1e1','#ff1f6b','#ffd54f','#ce93d8','#ffffff'];
 let parts=[];
-function burst(x,y,n=120){
-  for(let i=0;i<n;i++){
-    const a=Math.random()*Math.PI*2, sp=4+Math.random()*10;
-    parts.push({
-      x,y,vx:Math.cos(a)*sp,vy:Math.sin(a)*sp-6,
-      size:6+Math.random()*10,color:colors[Math.floor(Math.random()*colors.length)],
-      shape:Math.random()<.55?'heart':'rect',rot:Math.random()*6,vr:(Math.random()-.5)*.3,
-      life:0,max:110+Math.random()*80
-    });
-  }
-}
-function rain(n=8){
-  for(let i=0;i<n;i++){
-    parts.push({x:Math.random()*W,y:-20,vx:(Math.random()-.5)*2,vy:2+Math.random()*3,
-      size:8+Math.random()*10,color:colors[Math.floor(Math.random()*colors.length)],
-      shape:'heart',rot:0,vr:(Math.random()-.5)*.1,life:0,max:400});
-  }
-}
-function drawHeart(s){
-  ctx.beginPath();
-  ctx.moveTo(0,s*0.3);
-  ctx.bezierCurveTo(0,0,-s*0.5,0,-s*0.5,s*0.3);
-  ctx.bezierCurveTo(-s*0.5,s*0.6,0,s*0.8,0,s);
-  ctx.bezierCurveTo(0,s*0.8,s*0.5,s*0.6,s*0.5,s*0.3);
-  ctx.bezierCurveTo(s*0.5,0,0,0,0,s*0.3);
-  ctx.fill();
-}
-function loop(){
-  ctx.clearRect(0,0,W,H);
-  parts=parts.filter(p=>p.life<p.max && p.y<H+40);
-  for(const p of parts){
-    p.life++; p.vy+=0.22; p.vx*=0.99; p.x+=p.vx; p.y+=p.vy; p.rot+=p.vr;
-    ctx.save();
-    ctx.globalAlpha=Math.max(0,1-p.life/p.max);
-    ctx.translate(p.x,p.y); ctx.rotate(p.rot);
-    ctx.fillStyle=p.color;
-    if(p.shape==='heart'){ctx.translate(0,-p.size/2);drawHeart(p.size)}
-    else ctx.fillRect(-p.size/2,-p.size/4,p.size,p.size/2);
-    ctx.restore();
-  }
-  requestAnimationFrame(loop);
-}
-loop();
-
-/* ===== intro ===== */
-$('envelope').addEventListener('click',()=>{
-  const env=$('envelope');
-  if(env.classList.contains('open')) return;
-  env.classList.add('open');
-  const r=env.getBoundingClientRect();
-  setTimeout(()=>burst(r.left+r.width/2,r.top,60),700);
-  setTimeout(()=>{go('slides');show(0)},1800);
-});
-
-/* ===== slides ===== */
-const slides=[...document.querySelectorAll('.slide')];
-const dots=[...document.querySelectorAll('.dot')];
-let cur=0;
-function show(i){
-  slides.forEach((s,k)=>{
-    s.classList.remove('active','leave');
-    if(k<i) s.classList.add('leave');
-  });
-  // restart line animations
-  void slides[i].offsetWidth;
-  slides[i].classList.add('active');
-  dots.forEach((d,k)=>d.classList.toggle('on',k===i));
-  $('prevBtn').disabled = i===0;
-  $('nextBtn').textContent = i===slides.length-1 ? 'শেষ কথাটা ❤️' : 'পরের পাতা →';
-  cur=i;
-}
-function next(){
-  if(cur<slides.length-1) show(cur+1);
-  else{
-    go('final');
-    setTimeout(()=>burst(W/2,H/3,140),500);
-  }
-}
-function prev(){ if(cur>0) show(cur-1); }
-$('nextBtn').addEventListener('click',next);
-$('prevBtn').addEventListener('click',prev);
-
-let sx=null;
-$('slides').addEventListener('touchstart',e=>{sx=e.touches[0].clientX},{passive:true});
-$('slides').addEventListener('touchend',e=>{
-  if(sx===null) return;
-  const dx=e.changedTouches[0].clientX-sx;
-  if(dx<-50) next(); else if(dx>50) prev();
-  sx=null;
-});
-document.addEventListener('keydown',e=>{
-  if(!$('slides').classList.contains('active')) return;
-  if(e.key==='ArrowRight') next();
-  if(e.key==='ArrowLeft') prev();
-});
-
-/* ===== final: yes / no ===== */
-const noTexts=['না 😤','সত্যি? 🥺','আরেকবার ভাবো 😢','প্লিজ... 🙏','এত রাগ? 💔','ধরতে পারবে না 😜'];
-let noCount=0, yesScale=1;
-function runAway(e){
-  if(e) e.preventDefault();
-  const b=$('noBtn');
-  b.classList.add('run');
-  const bw=b.offsetWidth, bh=b.offsetHeight;
-  b.style.left=Math.max(10,Math.random()*(innerWidth-bw-20))+'px';
-  b.style.top=Math.max(10,Math.random()*(innerHeight-bh-20))+'px';
-  noCount++;
-  b.textContent=noTexts[noCount%noTexts.length];
-  yesScale=Math.min(yesScale+0.15,2.2);
-  $('yesBtn').style.transform='scale('+yesScale+')';
-}
-$('noBtn').addEventListener('mouseenter',runAway);
-$('noBtn').addEventListener('touchstart',runAway,{passive:false});
-$('noBtn').addEventListener('click',runAway);
-
-let rainTimer=null;
-$('yesBtn').addEventListener('click',()=>{
-  $('askBox').style.display='none';
-  $('noBtn').style.display='none';
-  $('forgiven').classList.add('show');
-  burst(W/2,H/2,200);
-  setTimeout(()=>burst(W*0.2,H*0.4,120),300);
-  setTimeout(()=>burst(W*0.8,H*0.4,120),600);
-  setTimeout(()=>burst(W/2,H*0.25,160),900);
-  clearInterval(rainTimer);
-  rainTimer=setInterval(()=>rain(4),300);
-});
-
-$('againBtn').addEventListener('click',()=>{
-  clearInterval(rainTimer);
-  $('forgiven').classList.remove('show');
-  $('askBox').style.display='flex';
-  const nb=$('noBtn');
-  nb.style.display='';nb.classList.remove('run');nb.style.left='';nb.style.top='';nb.textContent='না 😤';
-  noCount=0;yesScale=1;$('yesBtn').style.transform='';
-  $('envelope').classList.remove('open');
-  go('intro');
-});
-</script>
-</body>
-</html>
+function burst
